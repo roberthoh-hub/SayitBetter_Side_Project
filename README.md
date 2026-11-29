@@ -1,2 +1,2 @@
 # SayitBetter_Side_Project
-By DustYOON, SEXYRyung
+By DustYOON, SEXYRyung, JungCEO
