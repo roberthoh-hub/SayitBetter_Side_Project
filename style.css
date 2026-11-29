@@ -32,6 +32,7 @@
   --color-muted: #5f6b7a;          /* secondary text (contrast checked on white) */
   --color-border: #dde3ea;
   --color-error: #b42318;
+  --color-highlight: #6741d9;      /* purple outline that shows "start here" on the input card */
 
   --radius: 12px;                  /* rounded corners for cards and boxes */
   --space-sm: 0.5rem;
@@ -112,8 +113,30 @@ body {
 
 .input-section {
   margin-bottom: var(--space-lg);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);   /* 2px so the hover color change doesn't shift the layout */
   border-radius: var(--radius);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/*
+  NEW CONCEPT: :hover and :focus-within
+  :hover        -> applies while the mouse pointer is over the card
+  :focus-within -> applies while ANY element inside the card (the textarea) has focus,
+                   so keyboard users get the same "start here" cue and the highlight
+                   stays on while the user is typing.
+*/
+.input-section:hover,
+.input-section:focus-within {
+  border-color: var(--color-highlight);
+  background-color: skyblue;
+  box-shadow: 0 0 0 4px rgba(5, 221, 207, 0.12);
+}
+
+/* Respect users who ask their OS for less animation */
+@media (prefers-reduced-motion: reduce) {
+  .input-section {
+    transition: none;
+  }
 }
 
 .input-label {
