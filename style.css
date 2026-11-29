@@ -1,0 +1,295 @@
+/*
+  English Rephrase Lab (SayitBetter) — style.css
+  v0.1.0 Static UI Prototype · Related task: UI-005
+
+  AI-GENERATED starter styles. Every value here is a PROPOSAL, not a final decision.
+  Sections marked STUDENT CUSTOMIZATION are where you should experiment by hand.
+
+  This file loads AFTER Bootstrap (see index.html), so it can override Bootstrap
+  when our selector is at least as specific as Bootstrap's.
+*/
+
+
+/* ==================================================
+   1. Global Styles
+   ================================================== */
+
+/*
+  NEW CONCEPT: CSS custom properties (variables)
+  Define a value once in :root, then reuse it with var(--name).
+  Change one line here and every place that uses it updates.
+
+  STUDENT CUSTOMIZATION (Exercise A): try changing these colors.
+*/
+:root {
+  --color-primary: #2f5d8a;        /* main blue: Rephrase button, links */
+  --color-primary-dark: #244a6e;   /* hover state */
+  --color-natural: #2e8b6e;        /* accent for Natural Conversation card */
+  --color-business: #3b5b92;       /* accent for Business English card */
+  --color-bg: #f5f7fa;             /* page background */
+  --color-surface: #ffffff;        /* card background */
+  --color-text: #1f2933;           /* main text */
+  --color-muted: #5f6b7a;          /* secondary text (contrast checked on white) */
+  --color-border: #dde3ea;
+  --color-error: #b42318;
+
+  --radius: 12px;                  /* rounded corners for cards and boxes */
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  /* Flexbox column: lets the footer sit at the bottom on short pages */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+/* ==================================================
+   2. Typography
+   STUDENT CUSTOMIZATION (Exercise B)
+   ================================================== */
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.app-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.app-description {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.section-title,
+.result-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+
+/* ==================================================
+   3. Page Layout
+   ================================================== */
+
+.app-header {
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.app-main {
+  flex: 1;              /* takes the remaining height, pushing the footer down */
+  max-width: 960px;     /* keeps lines a comfortable reading length */
+  padding-bottom: var(--space-lg);
+}
+
+.prototype-notice {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  background-color: #eef2f7;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+
+/* ==================================================
+   4. Input Area
+   ================================================== */
+
+.input-section {
+  margin-bottom: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.input-label {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.english-input {
+  resize: vertical;     /* user can drag to make it taller, not wider */
+  min-height: 120px;
+}
+
+/* NEW CONCEPT: :focus — styles applied while the textarea is selected */
+.english-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(47, 93, 138, 0.2);
+}
+
+/* Message area: reserved space for v0.2.0 loading/error messages */
+.message-area {
+  margin-top: var(--space-md);
+}
+
+.status-message {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.loading-message {
+  background-color: #eaf2fb;
+  color: var(--color-primary-dark);
+}
+
+.error-message {
+  background-color: #fdecea;
+  color: var(--color-error);
+}
+
+
+/* ==================================================
+   5. Buttons
+   ================================================== */
+
+/* Flexbox row of buttons with a gap; wraps on very narrow screens */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/*
+  NEW CONCEPT: specificity / Bootstrap overrides
+  ".btn-primary" is a Bootstrap class. ".btn-rephrase.btn-primary" uses TWO classes,
+  so it is more specific and wins without needing !important.
+*/
+.btn-rephrase.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.btn-rephrase.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-copy {
+  align-self: flex-start;   /* keeps the button its natural width inside the card */
+}
+
+
+/* ==================================================
+   6. Result Cards
+   STUDENT CUSTOMIZATION (Exercise C)
+   ================================================== */
+
+.result-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(31, 41, 51, 0.06);
+}
+
+/* Make the card body a column so the Copy button always sits at the bottom */
+.result-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* A colored top border tells the two cards apart */
+.result-card-natural {
+  border-top: 4px solid var(--color-natural);
+}
+
+.result-card-business {
+  border-top: 4px solid var(--color-business);
+}
+
+.result-description {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.result-box {
+  flex: 1;                  /* grows so both cards' boxes line up */
+  min-height: 100px;
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;  /* long words wrap instead of causing horizontal scroll */
+}
+
+.result-placeholder {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+
+/* ==================================================
+   7. Footer
+   ================================================== */
+
+.app-footer {
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.app-footer p {
+  margin-bottom: 0.25rem;
+}
+
+.footer-version {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.app-footer a {
+  color: var(--color-primary);
+}
+
+
+/* ==================================================
+   8. Responsive Design
+   STUDENT CUSTOMIZATION (Exercise D)
+   Card stacking itself is handled by Bootstrap (col-12 col-lg-6 in index.html).
+   These media queries only fine-tune spacing and text size.
+   ================================================== */
+
+/* Small screens (phones, under 576px) */
+@media (max-width: 575.98px) {
+  .app-title {
+    font-size: 1.75rem;
+  }
+
+  .app-header {
+    padding-top: var(--space-md);
+  }
+
+  /* Buttons fill the row so they are easy to tap */
+  .button-group .btn {
+    flex: 1;
+  }
+}
+
+/* Large screens (992px and up) — same breakpoint as Bootstrap's "lg" */
+@media (min-width: 992px) {
+  .app-header {
+    padding-top: 3rem;
+  }
+}

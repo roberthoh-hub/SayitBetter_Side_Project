@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  English Rephrase Lab (SayitBetter) — v0.1.0 Static UI Prototype
+  Related tasks: UI-001 (HTML structure), UI-002 (Bootstrap), UI-003 (input + buttons), UI-004 (result cards)
+
+  AI-GENERATED: initial structure generated with AI assistance.
+  This milestone is HTML + CSS only. There is NO JavaScript on purpose.
+  The Rephrase, Clear and Copy buttons do nothing yet — that is expected (v0.2.0).
+-->
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport (needed for mobile layouts) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="English Rephrase Lab - an educational mini project for rephrasing English.">
+  <title>English Rephrase Lab</title>
+
+  <!--
+    REVIEW REQUIRED: Bootstrap CSS
+    - Version: Bootstrap 5.3.9 (pinned — do not change without a Decision Log entry)
+    - Source: official jsDelivr CDN link from getbootstrap.com
+    - License: MIT (Copyright 2011-2026 The Bootstrap Authors). The notice is kept inside the CSS file itself.
+    - "integrity" lets the browser check the file was not altered. It only matches 5.3.9.
+    - Needs an internet connection to load. Bootstrap JavaScript is NOT loaded in v0.1.0.
+  -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+
+  <!--
+    NEW CONCEPT: stylesheet loading order
+    Our style.css is loaded AFTER Bootstrap, so when both set the same property
+    with equally specific selectors, our rule wins.
+  -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============ 1. APPLICATION HEADER ============ -->
+  <header class="app-header text-center">
+    <div class="container">
+      <h1 class="app-title">SayitBetter</h1>
+      <!-- STUDENT CUSTOMIZATION: the wording may be adjusted after team review -->
+      <p class="app-description">
+        Express the same meaning in a more natural or professional way.
+      </p>
+    </div>
+  </header>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container app-main">
+
+    <!-- Static prototype notice (always visible in v0.1.0) -->
+    <p class="prototype-notice" role="note">
+      Static UI prototype &mdash; rephrasing is not available yet.
+    </p>
+
+    <!-- ============ 2. ENGLISH INPUT AREA ============ -->
+    <section class="input-section card" aria-labelledby="inputHeading">
+      <div class="card-body">
+        <h2 id="inputHeading" class="section-title">English Input</h2>
+
+        <!-- "for" connects the label to the textarea with the same id -->
+        <label for="englishInput" class="form-label input-label">
+          Enter the English text you want to rephrase
+        </label>
+        <textarea
+          id="englishInput"
+          class="form-control english-input"
+          rows="5"
+          placeholder="Enter an English sentence or short paragraph..."></textarea>
+
+        <!-- Action buttons. type="button" means they never submit a form. -->
+        <div class="button-group">
+          <button type="button" id="rephraseBtn" class="btn btn-primary btn-rephrase">
+            Rephrase
+          </button>
+          <button type="button" id="clearBtn" class="btn btn-outline-secondary btn-clear">
+            Clear
+          </button>
+        </div>
+
+        <!-- ============ 3. MESSAGE AREA (reserved for v0.2.0) ============
+          These are hidden with the "hidden" attribute so no misleading message appears.
+          To preview them: open DevTools (F12) > Elements, select the element,
+          and delete the "hidden" attribute. Put it back (or refresh) afterwards.
+          aria-live tells screen readers to announce text that appears here later.
+        -->
+        <div class="message-area" aria-live="polite">
+          <p id="loadingMessage" class="status-message loading-message" hidden>
+            Rephrasing your text...
+          </p>
+          <p id="errorMessage" class="status-message error-message" hidden>
+            Please enter some English text first.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT CARDS ============
+      Bootstrap grid: "row" holds "col" columns.
+      col-12  = full width on small screens (cards stack)
+      col-lg-6 = half width from 992px up (cards side by side)
+      g-4 = gap between columns
+    -->
+    <section class="results-section" aria-label="Rephrased results">
+      <div class="row g-4">
+
+        <!-- ============ 4. NATURAL CONVERSATION CARD ============ -->
+        <div class="col-12 col-lg-6">
+          <article class="card result-card result-card-natural h-100">
+            <div class="card-body">
+              <h2 class="card-title result-title">Natural Conversation</h2>
+              <p class="result-description">
+                Natural and friendly English for everyday communication.
+              </p>
+              <div id="naturalResult" class="result-box">
+                <span class="result-placeholder">Your rephrased sentence will appear here.</span>
+              </div>
+              <button type="button" id="copyNaturalBtn" class="btn btn-outline-primary btn-copy">
+                Copy
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- ============ 5. BUSINESS ENGLISH CARD ============ -->
+        <div class="col-12 col-lg-6">
+          <article class="card result-card result-card-business h-100">
+            <div class="card-body">
+              <h2 class="card-title result-title">Business English</h2>
+              <p class="result-description">
+                Clear and professional English for workplace communication.
+              </p>
+              <div id="businessResult" class="result-box">
+                <span class="result-placeholder">Your rephrased sentence will appear here.</span>
+              </div>
+              <button type="button" id="copyBusinessBtn" class="btn btn-outline-primary btn-copy">
+                Copy
+              </button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 6. FOOTER ============ -->
+  <footer class="app-footer text-center">
+    <div class="container">
+      <p class="footer-version">v0.1.0 &middot; Static UI Prototype</p>
+      <p class="footer-disclaimer">
+        An educational mini project developed for personal learning. Not intended for commercial use.
+      </p>
+      <p class="footer-credit">
+        Built with <a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap 5.3.9</a> (MIT License).
+      </p>
+    </div>
+  </footer>
+
+  <!-- No <script> tags in v0.1.0. script.js will be added in v0.2.0. -->
+</body>
+</html>
